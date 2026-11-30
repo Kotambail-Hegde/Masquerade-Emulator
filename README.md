@@ -2,11 +2,11 @@
 
 A multi-system emulator supporting classic gaming consoles and simulators.
 
-[![Web Version](https://img.shields.io/badge/web-online-blue?style=flat-square)](https://kotambail-hegde.github.io/Masquerade-Emulator/wasm/masquerade.html)
-[![Releases](https://img.shields.io/badge/download-releases-green?style=flat-square)](https://github.com/Kotambail-Hegde/Masquerade-Emulator/releases)
-[![Linux](https://img.shields.io/github/actions/workflow/status/Kotambail-Hegde/Masquerade-Source/build.yml?branch=master&label=Linux)](https://github.com/Kotambail-Hegde/Masquerade-Source/actions/workflows/build.yml)
-[![Windows](https://img.shields.io/github/actions/workflow/status/Kotambail-Hegde/Masquerade-Source/build.yml?branch=master&label=Windows)](https://github.com/Kotambail-Hegde/Masquerade-Source/actions/workflows/build.yml)
-[![Emscripten](https://img.shields.io/github/actions/workflow/status/Kotambail-Hegde/Masquerade-Source/build.yml?branch=master&label=Emscripten)](https://github.com/Kotambail-Hegde/Masquerade-Source/actions/workflows/build.yml)
+[![Web Version](https://img.shields.io/badge/web-online-blue?style=flat)](https://kotambail-hegde.github.io/Masquerade-Emulator/wasm/masquerade.html)
+[![Latest Release](https://img.shields.io/github/v/release/Kotambail-Hegde/Masquerade-Emulator?style=flat&label=Release)](https://github.com/Kotambail-Hegde/Masquerade-Emulator/releases/latest)
+[![Linux](https://github.com/Kotambail-Hegde/Masquerade-Source/actions/workflows/build.yml/badge.svg?branch=master&label=Linux)](https://github.com/Kotambail-Hegde/Masquerade-Source/actions/workflows/build.yml)
+[![Windows](https://github.com/Kotambail-Hegde/Masquerade-Source/actions/workflows/build.yml/badge.svg?branch=master&label=Windows)](https://github.com/Kotambail-Hegde/Masquerade-Source/actions/workflows/build.yml)
+[![Emscripten](https://github.com/Kotambail-Hegde/Masquerade-Source/actions/workflows/build.yml/badge.svg?branch=master&label=Emscripten)](https://github.com/Kotambail-Hegde/Masquerade-Source/actions/workflows/build.yml)
 [![Android](https://img.shields.io/badge/Android-under%20testing-yellow)](https://github.com/Kotambail-Hegde/Masquerade-Source/actions/workflows/build.yml)
 [![macOS](https://img.shields.io/badge/macOS-planned-lightgrey)](https://github.com/Kotambail-Hegde/Masquerade-Source/actions/workflows/build.yml)
 
