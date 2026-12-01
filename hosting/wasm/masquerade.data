@@ -156,6 +156,7 @@ _DEBUG_MEMORY=false
 _DEBUG_PROFILER=false
 _DEBUG_REGISTERS=false
 _key=XXXXXXXXXX
+gitdir: ../../../../.git/modules/assets/c8/db/chip-8-database
 # Adaptation of Node.js workflow template at https://github.com/actions/starter-workflows/blob/main/ci/node.js.yml
 # This workflow will do a clean install of node dependencies, cache/restore them, build the source code and run tests across different versions of node
 # For more information see: https://help.github.com/actions/language-and-framework-guides/using-nodejs-with-github-actions
@@ -186,6 +187,9 @@ jobs:
           cache: "npm"
       - run: npm ci
       - run: npm test
+node_modules
+.DS_Store
+local
 {
   "proseWrap": "always"
 }
@@ -534,6 +538,7 @@ IDs:
 
 - originalChip8
 - hybridVIP
+- twoPageChip8
 - modernChip8
 - chip8x
 - chip48
@@ -596,6 +601,23 @@ Before committing any changes, run `npm start` and ensure `npm test` passes.
     "description": "Some CHIP-8 games would first patch the Cosmac VIP interpreter to gain more features. Others would jump to parts of the interpreter that were not necessarily supposed to be used that way. One way or another, they would execute native instructions for the Cosmac VIP's RCA 1802 processor, and by doing so leave the realm of \"compatible CHIP-8\".",
     "release": "1978-12",
     "displayResolutions": ["64x32"],
+    "defaultTickrate": 15,
+    "quirks": {
+      "shift": false,
+      "memoryIncrementByX": false,
+      "memoryLeaveIUnchanged": false,
+      "wrap": false,
+      "jump": false,
+      "vblank": true,
+      "logic": true
+    }
+  },
+  {
+    "id": "twoPageChip8",
+    "name": "2 Page Display for CHIP-8",
+    "description": "Andy Modla and Jef Winsor's 64x64 mode for CHIP-8 on the Cosmac VIP, using two pages of display memory (VIPER volume 1 issue 3, pp. 10-12). It patches the interpreter, and every program includes a machine-code patch at 0x200-0x249: the first instruction (1260) jumps over it, and the CHIP-8 program starts at 0x260. 0230 calls the patch's routine that clears both pages (the whole 64x64 screen). The known ROMs (kripod/chip8-roms' hires folder) also patch the interpreter themselves, so they run on an unmodified VIP: their CHIP-8 code at 0x260 copies the changes into the interpreter, calls more machine code (02AC) and clears the screen, and the program proper starts at 0x2C0. Emulators can apply the patch instead of running its 1802 code: when 0x200 holds 1260 and 0x202-0x249 hold the patch, switch to 64x64 and continue at 0x260, or at 0x2C0 after the self-patching code; then treat 0230 as clearing the screen. Often called \"Hires CHIP-8\"; not to be confused with Tom Swan's 64x128 HI-RES CHIP-8 (1980).",
+    "release": "1978-09",
+    "displayResolutions": ["64x64"],
     "defaultTickrate": 15,
     "quirks": {
       "shift": false,
@@ -996,11 +1018,19 @@ Before committing any changes, run `npm start` and ensure `npm test` passes.
   },
   {
     "title": "Delay Timer Test",
+    "authors": ["Matthew Mikolay"],
+    "release": "2010",
     "description": "Delay Timer Test (2010), by Matthew Mikolay\n\nHere's another little program I wrote to test out a feature in my game. This program allows the user to change the value of the V3 register using the 2 and 8 keys. When the 5 key is pressed, the delay timer starts counting down from the value the user placed into the V3 register, and the screen is updated as the value changes.",
     "roms": {
       "082c71b67e36e033c2e615ad89ba4ed5d55a56d0": {
         "file": "Delay Timer Test [Matthew Mikolay, 2010].ch8",
         "platforms": ["originalChip8"]
+      },
+      "ba603bde1d8596c575e81096fff3cea40173d7e3": {
+        "file": "delay_timer_test.ch8",
+        "release": "2016",
+        "platforms": ["originalChip8"],
+        "description": "The version in the author's repository, https://github.com/mattmikolay/chip-8, built from its Octo source."
       }
     }
   },
@@ -1082,6 +1112,14 @@ Before committing any changes, run `npm start` and ensure `npm test` passes.
         "keys": {
           "a": 5,
           "b": 6
+        }
+      },
+      "5260f8931e0e9f41e555b382a14a88368e3ed886": {
+        "file": "Guess [David Winter] (alt).ch8",
+        "platforms": ["originalChip8", "modernChip8"],
+        "description": "Another build of Guess: the GUESS file in David Winter's CHIP8 2.2.0 package and Zophar's Chip-8 Games Pack.",
+        "keys": {
+          "a": 5
         }
       }
     }
@@ -1414,6 +1452,12 @@ Before committing any changes, run `npm start` and ensure `npm test` passes.
       "f1e036fb93b482b1ddfcb2bc1a4de43c8cf51def": {
         "file": "Random Number Test [Matthew Mikolay, 2010].ch8",
         "platforms": ["originalChip8"]
+      },
+      "b7b46ad49871e54302496c95c41be842e4a4abdf": {
+        "file": "random_number_test.ch8",
+        "release": "2016",
+        "platforms": ["originalChip8"],
+        "description": "The version in the author's repository, https://github.com/mattmikolay/chip-8, built from its Octo source."
       }
     }
   },
@@ -1481,6 +1525,18 @@ Before committing any changes, run `npm start` and ensure `npm test` passes.
       "4639f86beb0a203ae512b85d3b56d813b2dea7b4": {
         "file": "Rush Hour [Hap, 2006].ch8",
         "platforms": ["originalChip8"]
+      },
+      "29a41ab4d0aa3bc0d6a9d2fa71d533fe463344b3": {
+        "file": "Rush Hour [Hap, 2006] (alt).ch8",
+        "platforms": ["originalChip8"],
+        "description": "The other of Rush Hour's two versions (1.0 of 2006-12-17, 1.1 of 2008-02-08).",
+        "keys": {
+          "up": 5,
+          "down": 8,
+          "left": 7,
+          "right": 9,
+          "a": 10
+        }
       }
     }
   },
@@ -2158,6 +2214,11 @@ Before committing any changes, run `npm start` and ensure `npm test` passes.
       "440c5fbe9f5f840e76c308738fb0d37772d66674": {
         "file": "superneatboy.ch8",
         "platforms": ["xochip"],
+        "quirkyPlatforms": {
+          "xochip": {
+            "wrap": false
+          }
+        },
         "tickrate": 1000,
         "touchInputMode": "none",
         "fontStyle": "octo",
@@ -4513,7 +4574,8 @@ Before committing any changes, run `npm start` and ensure `npm test` passes.
     "roms": {
       "24ef21009527ee674de44ccb37e37081654883f9": {
         "file": "Alien-Inv8sion.xo8",
-        "platforms": ["xochip"]
+        "platforms": ["xochip"],
+        "tickrate": 200000
       }
     }
   },
@@ -5125,6 +5187,7 @@ Before committing any changes, run `npm start` and ensure `npm test` passes.
     "roms": {
       "46b281516a3e9d1526bea224b79cc18ddd71833d": {
         "file": "Computer Simulator.xo8",
+        "screenRotation": 90,
         "platforms": ["xochip"]
       }
     }
@@ -5909,6 +5972,7 @@ Before committing any changes, run `npm start` and ensure `npm test` passes.
     "roms": {
       "2cda3b309234e693e5ab6179767a8f019dfd5c6e": {
         "file": "Infini Br8kr (HailTheFish)(2020).xo8",
+        "screenRotation": 90,
         "platforms": ["xochip"]
       }
     }
@@ -6503,13 +6567,24 @@ Before committing any changes, run `npm start` and ensure `npm test` passes.
     }
   },
   {
-    "title": "Mr",
+    "title": "Mr Worm",
     "release": "2014",
     "authors": ["Ryan Hitchman"],
     "roms": {
       "6f8e85158be98f30bf3cd5df60d7a7ad71c5f3e1": {
         "file": "Mr. Worm (by Ryan Hitchman)(2014).sc8",
         "platforms": ["superchip"]
+      },
+      "08cff17fa88aaecb11dd439e2f9780f77831de02": {
+        "file": "mrworm.ch8",
+        "tickrate": 20,
+        "platforms": [],
+        "quirkyPlatforms": {
+          "superchip": {
+            "shift": false,
+            "memoryLeaveIUnchanged": false
+          }
+        }
       }
     }
   },
@@ -6681,6 +6756,7 @@ Before committing any changes, run `npm start` and ensure `npm test` passes.
     "roms": {
       "838706ee2d7001e6e909360f9a02f48d81d3a0d6": {
         "file": "Octo Space Program (rozisdead)(2020).xo8",
+        "screenRotation": 270,
         "platforms": ["xochip"]
       }
     }
@@ -7294,6 +7370,12 @@ Before committing any changes, run `npm start` and ensure `npm test` passes.
         "file": "Spacefight 2091 (by Carsten Soerensen)(1992).sc8",
         "platforms": ["superchip"],
         "embeddedTitle": "SpaceFight2091 by Slammer/Anarchy!"
+      },
+      "ac30bca77d47b252c0764aff94fcac5202779f18": {
+        "file": "Spacefight 2091 (by Carsten Soerensen)(1992).sc8",
+        "platforms": ["superchip"],
+        "embeddedTitle": "SpaceFight2091 by Slammer/Anarchy!",
+        "description": "A patched version of the original rom by @Chromatophore which fixes the game's reliance on a myth about FX1E changing vF."
       }
     }
   },
@@ -7781,6 +7863,12 @@ Before committing any changes, run `npm start` and ensure `npm test` passes.
         "description": "Timendus' CHIP-8 Test Suite v4.1: Splash Screen",
         "release": "2023-11-13",
         "platforms": ["originalChip8", "modernChip8", "superchip", "xochip"]
+      },
+      "30f27e5cee5b325fd1681ee98a14de60bfbe951f": {
+        "file": "1-chip8-logo.ch8",
+        "description": "Timendus' CHIP-8 Test Suite v4.2: Splash Screen",
+        "release": "2024-08-30",
+        "platforms": ["originalChip8", "modernChip8", "superchip", "xochip"]
       }
     }
   },
@@ -7801,6 +7889,12 @@ Before committing any changes, run `npm start` and ensure `npm test` passes.
         "file": "2-ibm-logo.ch8",
         "description": "Timendus' CHIP-8 Test Suite v4.1: IBM Logo",
         "release": "2023-11-13",
+        "platforms": ["originalChip8", "modernChip8", "superchip", "xochip"]
+      },
+      "b9bbc12cee3f7b9d3b1f69161f7d7a2d86953379": {
+        "file": "2-ibm-logo.ch8",
+        "description": "Timendus' CHIP-8 Test Suite v4.2: IBM Logo",
+        "release": "2024-08-30",
         "platforms": ["originalChip8", "modernChip8", "superchip", "xochip"]
       }
     }
@@ -7849,6 +7943,12 @@ Before committing any changes, run `npm start` and ensure `npm test` passes.
         "file": "4-flags.ch8",
         "description": "Timendus' CHIP-8 Test Suite v4.1: Flags",
         "release": "2023-11-13",
+        "platforms": ["originalChip8", "modernChip8", "superchip", "xochip"]
+      },
+      "55a6716dacc2f93dce3d39fb8d231083016a1cc0": {
+        "file": "4-flags.ch8",
+        "description": "Timendus' CHIP-8 Test Suite v4.2: Flags",
+        "release": "2024-08-30",
         "platforms": ["originalChip8", "modernChip8", "superchip", "xochip"]
       }
     }
@@ -7923,6 +8023,17 @@ Before committing any changes, run `npm start` and ensure `npm test` passes.
           "down": 15,
           "a": 10
         }
+      },
+      "455b9fc69cc06e2b5b72f7d1ac5f6c86ac349e77": {
+        "file": "6-keypad.ch8",
+        "description": "Timendus' CHIP-8 Test Suite v4.2: Keypad",
+        "release": "2024-08-30",
+        "platforms": ["originalChip8", "modernChip8", "superchip", "xochip"],
+        "keys": {
+          "up": 14,
+          "down": 15,
+          "a": 10
+        }
       }
     }
   },
@@ -7955,6 +8066,17 @@ Before committing any changes, run `npm start` and ensure `npm test` passes.
         "file": "8-scrolling.ch8",
         "description": "Timendus' CHIP-8 Test Suite v4.1: Scrolling",
         "release": "2023-11-13",
+        "platforms": ["superchip", "xochip"],
+        "keys": {
+          "up": 14,
+          "down": 15,
+          "a": 10
+        }
+      },
+      "477b3e09c43839ea5478b4f0e24536edab594f89": {
+        "file": "8-scrolling.ch8",
+        "description": "Timendus' CHIP-8 Test Suite v4.2: Scrolling",
+        "release": "2024-08-30",
         "platforms": ["superchip", "xochip"],
         "keys": {
           "up": 14,
@@ -8047,6 +8169,898 @@ Before committing any changes, run `npm start` and ensure `npm test` passes.
         "platforms": ["originalChip8", "modernChip8", "superchip", "xochip"]
       }
     }
+  },
+  {
+    "title": "Dino Run",
+    "description": "An endless runner game for Chip-8.",
+    "release": "2026-05-25",
+    "authors": ["Andrezinrc"],
+    "images": ["screenshot.gif"],
+    "roms": {
+      "1a7a2138161b06e083722f978f8cbaaa1ad5344d": {
+        "file": "dinorun.ch8",
+        "platforms": ["originalChip8", "modernChip8"],
+        "tickrate": 15,
+        "touchInputMode": "none",
+        "fontStyle": "octo",
+        "colors": {
+          "pixels": ["#c7f0d8", "#004020"],
+          "buzzer": "#000000",
+          "silence": "#000000"
+        },
+        "keys": {
+          "a": 5
+        }
+      }
+    }
+  },
+  {
+    "title": "Mato8",
+    "description": "Snake game (matopeli in Finnish)",
+    "release": "2023-01-14",
+    "authors": ["nortti"],
+    "images": ["itch-image.png"],
+    "origin": {
+      "type": "gamejam",
+      "reference": "GAMES MADE QVIICK???"
+    },
+    "roms": {
+      "673f98c66168190aa5b1e5dda5d0d80da7826dd1": {
+        "file": "mato8.ch8",
+        "platforms": ["modernChip8"]
+      }
+    }
+  },
+  {
+    "title": "Tick",
+    "description": "Rhythm one button game for Chip-8",
+    "release": "2026-08-11",
+    "authors": ["StanislavDidus"],
+    "images": ["recording.gif"],
+    "roms": {
+      "3d81c0462c722c2d8a79f6e1b571e9aa21d36b1f": {
+        "file": "tick.ch8",
+        "platforms": ["modernChip8"],
+        "tickrate": 12,
+        "touchInputMode": "none",
+        "fontStyle": "octo",
+        "colors": {
+          "pixels": ["#1e1e1e", "#7bff00"],
+          "buzzer": "#000000",
+          "silence": "#000000"
+        },
+        "keys": {
+          "a": 10
+        }
+      }
+    }
+  },
+  {
+    "title": "Bad Apple!!",
+    "authors": ["koorogi"],
+    "release": "2022",
+    "origin": {
+      "type": "gamejam",
+      "reference": "Octojam 9"
+    },
+    "urls": ["https://koorogi.itch.io/bad-apple"],
+    "roms": {
+      "c9117dd291d81c309994fe43e54cc34a0d9f9047": {
+        "file": "bad-apple-koorogi.ch8",
+        "platforms": ["xochip"],
+        "tickrate": 20000,
+        "touchInputMode": "none",
+        "fontStyle": "octo",
+        "colors": {
+          "pixels": ["#000000", "#ffffff", "#ff6600", "#662200"],
+          "buzzer": "#000000",
+          "silence": "#000000"
+        }
+      }
+    }
+  },
+  {
+    "title": "Bad Apple",
+    "authors": ["Timendus"],
+    "release": "2022",
+    "origin": {
+      "type": "gamejam",
+      "reference": "Octojam 9"
+    },
+    "urls": ["https://timendus.itch.io/bad-apple"],
+    "roms": {
+      "be412b33d82be1d4b89247f9e88525b616ec4669": {
+        "file": "bad-apple-timendus.ch8",
+        "platforms": ["xochip"],
+        "tickrate": 40000,
+        "touchInputMode": "swipe",
+        "fontStyle": "octo",
+        "colors": {
+          "pixels": ["#000000", "#ffffff", "#ff6600", "#662200"],
+          "buzzer": "#000000",
+          "silence": "#000000"
+        }
+      }
+    }
+  },
+  {
+    "title": "Beware of Sn8k!",
+    "authors": ["Cratmang"],
+    "release": "2022",
+    "origin": {
+      "type": "gamejam",
+      "reference": "Octojam 9"
+    },
+    "urls": ["https://cratmang.itch.io/beware-of-sn8k"],
+    "roms": {
+      "8b67dadaa32bdfc86835135fc5f2bfe12214c15a": {
+        "file": "beware-of-sn8k.ch8",
+        "platforms": [],
+        "quirkyPlatforms": {
+          "xochip": {
+            "memoryLeaveIUnchanged": true,
+            "wrap": false
+          }
+        },
+        "tickrate": 20000,
+        "touchInputMode": "gamepad",
+        "fontStyle": "octo",
+        "colors": {
+          "pixels": ["#000000", "#000000", "#ff55ff", "#55ff55"],
+          "buzzer": "#000000",
+          "silence": "#000000"
+        }
+      }
+    }
+  },
+  {
+    "title": "BIM Logo Animation",
+    "authors": ["Sysl"],
+    "release": "2022",
+    "origin": {
+      "type": "gamejam",
+      "reference": "Octojam 9"
+    },
+    "urls": ["https://sysl.itch.io/bim-logo-animation"],
+    "roms": {
+      "f9f29b7d19dedfc33689b2972fac4f37c8a1ac3f": {
+        "file": "bim-logo-animation.ch8",
+        "platforms": ["xochip"],
+        "tickrate": 500,
+        "touchInputMode": "none",
+        "fontStyle": "octo",
+        "colors": {
+          "pixels": ["#f0f0f0", "#0f0f0f", "#0f0f0f", "#f0f0f0"],
+          "buzzer": "#0b0b0b",
+          "silence": "#0b0b0b"
+        }
+      }
+    }
+  },
+  {
+    "title": "Blobo",
+    "authors": ["Voror"],
+    "release": "2022",
+    "origin": {
+      "type": "gamejam",
+      "reference": "Octojam 9"
+    },
+    "urls": ["https://voror.itch.io/blobo"],
+    "roms": {
+      "528404afc02cacef8481827cfc66b9569a5d97e2": {
+        "file": "blobo.ch8",
+        "platforms": [],
+        "quirkyPlatforms": {
+          "superchip": {
+            "shift": false,
+            "memoryLeaveIUnchanged": false,
+            "wrap": true,
+            "jump": false
+          }
+        },
+        "tickrate": 100,
+        "touchInputMode": "none",
+        "fontStyle": "octo",
+        "colors": {
+          "pixels": ["#8bac0f", "#306230"],
+          "buzzer": "#f9ffb3",
+          "silence": "#000000"
+        }
+      }
+    }
+  },
+  {
+    "title": "C8SALT logo",
+    "authors": ["NinjaWeedle"],
+    "release": "2022",
+    "origin": {
+      "type": "gamejam",
+      "reference": "Octojam 9"
+    },
+    "urls": ["https://ninjaweedle.itch.io/c8salt-logo"],
+    "roms": {
+      "654053fabf6d022838a038e3fd63e2004034620e": {
+        "file": "c8salt-logo.ch8",
+        "platforms": [],
+        "quirkyPlatforms": {
+          "superchip": {
+            "jump": false
+          }
+        },
+        "tickrate": 7,
+        "touchInputMode": "none",
+        "fontStyle": "vip",
+        "colors": {
+          "pixels": ["#abcc80", "#00131a"],
+          "buzzer": "#f9ffb3",
+          "silence": "#000000"
+        }
+      }
+    }
+  },
+  {
+    "title": "Chipception OS",
+    "authors": ["Timendus"],
+    "release": "2023",
+    "origin": {
+      "type": "gamejam",
+      "reference": "Octojam 10"
+    },
+    "urls": ["https://timendus.itch.io/chipception-os"],
+    "roms": {
+      "e755da9ce583a235194213c8897d1a85f5d0fae9": {
+        "file": "chipception-os.ch8",
+        "platforms": ["xochip"],
+        "tickrate": 200000,
+        "touchInputMode": "vip",
+        "fontStyle": "octo",
+        "colors": {
+          "pixels": ["#434343", "#ffffff", "#1a7eb3", "#e59823"],
+          "buzzer": "#000000",
+          "silence": "#000000"
+        }
+      }
+    }
+  },
+  {
+    "title": "Collision Course",
+    "authors": ["NinjaWeedle"],
+    "release": "2022",
+    "origin": {
+      "type": "gamejam",
+      "reference": "Octojam 9"
+    },
+    "urls": ["https://ninjaweedle.itch.io/collision-course"],
+    "roms": {
+      "287e4e704448d963ed6187f9f4f5876d92754cc0": {
+        "file": "collision-course.ch8",
+        "platforms": [],
+        "quirkyPlatforms": {
+          "modernChip8": {
+            "shift": true,
+            "memoryLeaveIUnchanged": true
+          }
+        },
+        "tickrate": 200,
+        "touchInputMode": "none",
+        "fontStyle": "vip",
+        "colors": {
+          "pixels": ["#000000", "#0060ff"],
+          "buzzer": "#ffaa00",
+          "silence": "#000000"
+        }
+      }
+    }
+  },
+  {
+    "title": "Destroy The Line",
+    "authors": ["TomR"],
+    "release": "2022",
+    "origin": {
+      "type": "gamejam",
+      "reference": "Octojam 9"
+    },
+    "urls": ["https://atomr.itch.io/destroy-the-line"],
+    "roms": {
+      "02af3bc8632511dac957d7d4430f35c510ccf3f2": {
+        "file": "destroy-the-line.ch8",
+        "platforms": [],
+        "quirkyPlatforms": {
+          "superchip": {
+            "shift": false,
+            "memoryLeaveIUnchanged": false,
+            "wrap": true,
+            "jump": false
+          }
+        },
+        "tickrate": 7,
+        "touchInputMode": "vip",
+        "fontStyle": "octo",
+        "screenRotation": 270,
+        "colors": {
+          "pixels": ["#181718", "#fe0470"],
+          "buzzer": "#ff87ca",
+          "silence": "#632c4f"
+        }
+      }
+    }
+  },
+  {
+    "title": "Dodge Catch Shoot",
+    "authors": ["miratha"],
+    "release": "2023",
+    "origin": {
+      "type": "gamejam",
+      "reference": "Octojam 10"
+    },
+    "urls": ["https://miratha.itch.io/dodge-catch-shoot"],
+    "roms": {
+      "6281eb5dbde6ac33dec3e74b957e38adb6c4f5ae": {
+        "file": "dodge-catch-shoot.ch8",
+        "platforms": [],
+        "quirkyPlatforms": {
+          "modernChip8": {
+            "memoryLeaveIUnchanged": true
+          }
+        },
+        "tickrate": 500,
+        "touchInputMode": "none",
+        "fontStyle": "octo",
+        "colors": {
+          "pixels": ["#996600", "#ffcc00"],
+          "buzzer": "#ffaa00",
+          "silence": "#000000"
+        }
+      }
+    }
+  },
+  {
+    "title": "Duel Of The F8s: Special Edition",
+    "authors": ["Chromatophore"],
+    "release": "2023",
+    "origin": {
+      "type": "gamejam",
+      "reference": "Octojam 10"
+    },
+    "urls": ["https://chromatophore.itch.io/duel-of-the-f8s-special-edition"],
+    "roms": {
+      "8deef9510369ac9581ab03b44cfdec95bbdbc4c2": {
+        "file": "duel-of-the-f8s-special-edition.ch8",
+        "platforms": ["xochip"],
+        "tickrate": 20000,
+        "touchInputMode": "vip",
+        "fontStyle": "octo",
+        "colors": {
+          "pixels": ["#888888", "#000000", "#ff0000", "#00ff00"],
+          "buzzer": "#aaaaaa",
+          "silence": "#000000"
+        }
+      }
+    }
+  },
+  {
+    "title": "Enter the mine",
+    "authors": ["tquester"],
+    "release": "2023",
+    "origin": {
+      "type": "gamejam",
+      "reference": "Octojam 10"
+    },
+    "urls": ["https://tquester.itch.io/enter-the-mine"],
+    "roms": {
+      "6d6759a9ecff04d0923569e5d62bad1b2530951f": {
+        "file": "enter-the-mine.ch8",
+        "platforms": [],
+        "quirkyPlatforms": {
+          "superchip": {
+            "shift": false,
+            "memoryLeaveIUnchanged": false,
+            "wrap": true,
+            "jump": false
+          }
+        },
+        "tickrate": 100,
+        "touchInputMode": "none",
+        "fontStyle": "octo",
+        "colors": {
+          "pixels": ["#996600", "#ffcc00"],
+          "buzzer": "#ffaa00",
+          "silence": "#000000"
+        }
+      }
+    }
+  },
+  {
+    "title": "F-Chip8 Racing",
+    "authors": ["darklynx"],
+    "release": "2023",
+    "origin": {
+      "type": "gamejam",
+      "reference": "Octojam 10"
+    },
+    "urls": ["https://darklynx.itch.io/f-chip8-racing"],
+    "roms": {
+      "f81e5d41007b896a9d906c1360de2d7577b87415": {
+        "file": "f-chip8-racing.ch8",
+        "platforms": [],
+        "quirkyPlatforms": {
+          "modernChip8": {
+            "wrap": true
+          }
+        },
+        "tickrate": 20,
+        "touchInputMode": "none",
+        "fontStyle": "octo",
+        "colors": {
+          "pixels": ["#f9ffb3", "#3d8026"],
+          "buzzer": "#f9ffb3",
+          "silence": "#000000"
+        }
+      }
+    }
+  },
+  {
+    "title": "Falling Ghosts",
+    "authors": ["veganjay"],
+    "release": "2022",
+    "origin": {
+      "type": "gamejam",
+      "reference": "Octojam 9"
+    },
+    "urls": ["https://veganjay.itch.io/falling-ghosts"],
+    "roms": {
+      "edac5665df9bc6c6a4217318f51b622611402606": {
+        "file": "falling-ghosts.ch8",
+        "platforms": [],
+        "quirkyPlatforms": {
+          "modernChip8": {
+            "wrap": true
+          }
+        },
+        "tickrate": 100,
+        "touchInputMode": "none",
+        "fontStyle": "octo",
+        "colors": {
+          "pixels": ["#996600", "#ffcc00"],
+          "buzzer": "#ffaa00",
+          "silence": "#000000"
+        }
+      }
+    }
+  },
+  {
+    "title": "Fencing",
+    "authors": ["Estus Dev"],
+    "release": "2023",
+    "origin": {
+      "type": "gamejam",
+      "reference": "Octojam 10"
+    },
+    "urls": ["https://estus-dev.itch.io/fencing"],
+    "roms": {
+      "cbdd143ffabd419999cea7be8e6d54dcbec1b931": {
+        "file": "fencing.ch8",
+        "platforms": [],
+        "quirkyPlatforms": {
+          "modernChip8": {
+            "wrap": true
+          }
+        },
+        "tickrate": 20,
+        "touchInputMode": "swipe",
+        "fontStyle": "octo",
+        "colors": {
+          "pixels": ["#996600", "#ffcc00"],
+          "buzzer": "#ffaa00",
+          "silence": "#000000"
+        }
+      }
+    }
+  },
+  {
+    "title": "H8 2: Carry Flag",
+    "authors": ["Chromatophore"],
+    "release": "2022",
+    "origin": {
+      "type": "gamejam",
+      "reference": "Octojam 9"
+    },
+    "urls": ["https://chromatophore.itch.io/h8-2-carry-flag"],
+    "roms": {
+      "b2fc2fb35533625d55e9401eda3b243321d51e58": {
+        "file": "h8-2-carry-flag.ch8",
+        "platforms": [],
+        "quirkyPlatforms": {
+          "xochip": {
+            "wrap": false
+          }
+        },
+        "tickrate": 20000,
+        "touchInputMode": "vip",
+        "fontStyle": "octo",
+        "screenRotation": 270,
+        "colors": {
+          "pixels": ["#aaaaaa", "#222222", "#888888", "#000000"],
+          "buzzer": "#666666",
+          "silence": "#000000"
+        }
+      }
+    }
+  },
+  {
+    "title": "Halloween-Blaster",
+    "authors": ["tquester"],
+    "release": "2023",
+    "origin": {
+      "type": "gamejam",
+      "reference": "Octojam 10"
+    },
+    "urls": ["https://tquester.itch.io/halloween-blaster"],
+    "roms": {
+      "ae8622969efbf66054111d1bf54b348f9d77da1b": {
+        "file": "halloween-blaster.ch8",
+        "platforms": [],
+        "quirkyPlatforms": {
+          "superchip": {
+            "shift": false,
+            "memoryLeaveIUnchanged": false,
+            "wrap": true,
+            "jump": false
+          }
+        },
+        "tickrate": 100,
+        "touchInputMode": "none",
+        "fontStyle": "octo",
+        "colors": {
+          "pixels": ["#996600", "#ffcc00"],
+          "buzzer": "#ffaa00",
+          "silence": "#000000"
+        }
+      }
+    }
+  },
+  {
+    "title": "Invisible Man",
+    "authors": ["MrEmerson"],
+    "release": "2020",
+    "origin": {
+      "type": "gamejam",
+      "reference": "Octojam 7"
+    },
+    "urls": ["https://mremerson.itch.io/invisible-man"],
+    "roms": {
+      "5d9a7db1299ea3bacdc4abe7f9ee985b08179575": {
+        "file": "invisible-man.ch8",
+        "platforms": ["originalChip8"],
+        "tickrate": 7,
+        "touchInputMode": "swipe",
+        "fontStyle": "octo",
+        "colors": {
+          "pixels": ["#000000", "#dddddd"],
+          "buzzer": "#ffaa00",
+          "silence": "#000000"
+        }
+      }
+    }
+  },
+  {
+    "title": "Kanji Calculator (WIP)",
+    "authors": ["Cratmang"],
+    "release": "2023",
+    "origin": {
+      "type": "gamejam",
+      "reference": "Octojam 10"
+    },
+    "urls": ["https://cratmang.itch.io/kanji-calculator"],
+    "roms": {
+      "0c9b5a4a3cd8466a6283b9210fae298412b7148d": {
+        "file": "kanji-calculator.ch8",
+        "platforms": ["xochip"],
+        "tickrate": 200,
+        "touchInputMode": "vip",
+        "fontStyle": "octo",
+        "colors": {
+          "pixels": ["#f6d6b7", "#000000", "#bf1e1e", "#663931"],
+          "buzzer": "#647b55",
+          "silence": "#647b55"
+        }
+      }
+    }
+  },
+  {
+    "title": "Man Hang",
+    "authors": ["TomR"],
+    "release": "2023",
+    "origin": {
+      "type": "gamejam",
+      "reference": "Octojam 10"
+    },
+    "urls": ["https://atomr.itch.io/man-hang"],
+    "roms": {
+      "4969623607f6a519e1eb09e4527267727991a61c": {
+        "file": "man-hang.ch8",
+        "platforms": ["originalChip8"],
+        "tickrate": 15,
+        "touchInputMode": "vip",
+        "fontStyle": "octo",
+        "colors": {
+          "pixels": ["#996600", "#ffcc00"],
+          "buzzer": "#ffaa00",
+          "silence": "#000000"
+        }
+      }
+    }
+  },
+  {
+    "title": "Octogon Trail",
+    "authors": ["tarsi"],
+    "release": "2022",
+    "origin": {
+      "type": "gamejam",
+      "reference": "Octojam 9"
+    },
+    "urls": ["https://tarsi.itch.io/octogon-trail"],
+    "roms": {
+      "a5dfee1ea75ec9c9ff7d92e009588bd359b3479a": {
+        "file": "octogon-trail.ch8",
+        "platforms": ["xochip"],
+        "tickrate": 500,
+        "touchInputMode": "none",
+        "fontStyle": "octo",
+        "colors": {
+          "pixels": ["#006000", "#00ff00", "#ff0000", "#ffff00"],
+          "buzzer": "#999900",
+          "silence": "#333300"
+        }
+      }
+    }
+  },
+  {
+    "title": "Octris",
+    "authors": ["sunil."],
+    "release": "2022",
+    "origin": {
+      "type": "gamejam",
+      "reference": "Octojam 9"
+    },
+    "urls": ["https://zunil.itch.io/octris"],
+    "roms": {
+      "6d073d659c5bfe625498f1cb45b9a3684463d721": {
+        "file": "octris.ch8",
+        "platforms": [],
+        "quirkyPlatforms": {
+          "modernChip8": {
+            "wrap": true
+          }
+        },
+        "tickrate": 100,
+        "touchInputMode": "swipe",
+        "fontStyle": "octo",
+        "screenRotation": 90,
+        "colors": {
+          "pixels": ["#996600", "#ffcc00"],
+          "buzzer": "#ffaa00",
+          "silence": "#000000"
+        }
+      }
+    }
+  },
+  {
+    "title": "Termlib demo",
+    "authors": ["pushfoo"],
+    "release": "2023",
+    "origin": {
+      "type": "gamejam",
+      "reference": "Octojam 10"
+    },
+    "urls": ["https://pushfoo.itch.io/termlib-demo"],
+    "roms": {
+      "9d2035ba3ea24d33c405829c2722fce8fe7e5842": {
+        "file": "termlib-demo.ch8",
+        "platforms": ["xochip"],
+        "tickrate": 100,
+        "touchInputMode": "none",
+        "fontStyle": "fish",
+        "colors": {
+          "pixels": ["#294482", "#ffffff", "#ff0000", "#7390ad"],
+          "buzzer": "#666666",
+          "silence": "#000000"
+        }
+      }
+    }
+  },
+  {
+    "title": "RPN Calculator",
+    "authors": ["tquester"],
+    "release": "2023",
+    "origin": {
+      "type": "gamejam",
+      "reference": "Octojam 10"
+    },
+    "urls": ["https://tquester.itch.io/upn-calculator"],
+    "roms": {
+      "8b1cd5ed305922234ce5d0a847ba64b5ed0fb99d": {
+        "file": "upn-calculator.ch8",
+        "platforms": [],
+        "quirkyPlatforms": {
+          "superchip": {
+            "shift": false,
+            "memoryLeaveIUnchanged": false,
+            "wrap": true,
+            "jump": false
+          }
+        },
+        "tickrate": 200,
+        "touchInputMode": "none",
+        "fontStyle": "octo",
+        "colors": {
+          "pixels": ["#996600", "#ffcc00"],
+          "buzzer": "#ffaa00",
+          "silence": "#000000"
+        }
+      }
+    }
+  },
+  {
+    "title": "XO-NYANCAT!!",
+    "authors": ["Kouzerumatsukite"],
+    "release": "2022",
+    "origin": {
+      "type": "gamejam",
+      "reference": "Octojam 9"
+    },
+    "urls": ["https://kouzeru.itch.io/xo-nyancat"],
+    "roms": {
+      "aae22735122c1e15df1dde4ef19e7b4968d88f6f": {
+        "file": "xo-nyancat.ch8",
+        "platforms": ["xochip"],
+        "tickrate": 20000,
+        "touchInputMode": "swipe",
+        "fontStyle": "octo",
+        "colors": {
+          "pixels": ["#662200", "#ffcc00", "#ff6600", "#996600"],
+          "buzzer": "#ffaa00",
+          "silence": "#000000"
+        }
+      }
+    }
+  },
+  {
+    "title": "XO-TRACKER DEMO",
+    "authors": ["Kouzerumatsukite"],
+    "release": "2021",
+    "origin": {
+      "type": "gamejam",
+      "reference": "Octojam 8"
+    },
+    "urls": ["https://kouzeru.itch.io/xo-tracker-demo"],
+    "roms": {
+      "ac3bd99bee9547f8916e86cf4ab882924fdd6bad": {
+        "file": "xo-tracker-demo.ch8",
+        "platforms": ["xochip"],
+        "tickrate": 6400,
+        "touchInputMode": "vip",
+        "fontStyle": "octo",
+        "colors": {
+          "pixels": ["#000000", "#888888", "#333333", "#ffffff"],
+          "buzzer": "#111111",
+          "silence": "#000000"
+        }
+      }
+    }
+  },
+  {
+    "title": "Astro Dodge Hires",
+    "description": "The 64x64 version of Astro Dodge: make your way through the asteroid field, scoring a point for each asteroid you dodge. Keys 2, 4, 6 and 8 move the ship; 5 starts the game.",
+    "release": "2008",
+    "authors": ["Revival Studios", "Martijn Wenting"],
+    "roms": {
+      "066e7a84efde433e4d937d8aa41518666955086c": {
+        "file": "Astro Dodge Hires [Revival Studios, 2008].ch8",
+        "platforms": ["twoPageChip8"],
+        "keys": {
+          "up": 2,
+          "down": 8,
+          "left": 4,
+          "right": 6,
+          "a": 5
+        }
+      }
+    }
+  },
+  {
+    "title": "Hires Maze",
+    "description": "The 64x64 version of Maze: draws a random maze of diagonal lines across the whole screen.",
+    "release": "199x",
+    "authors": ["David Winter"],
+    "roms": {
+      "70aa0e7f25f0f0fd6ec7c59e427bf1d03ee95617": {
+        "file": "Hires Maze [David Winter, 199x].ch8",
+        "platforms": ["twoPageChip8"]
+      }
+    }
+  },
+  {
+    "title": "Hires Particle Demo",
+    "description": "The 64x64 version of zeroZshadow's particle demo. Works on real hardware as well as emulators.",
+    "release": "2008",
+    "authors": ["zeroZshadow"],
+    "roms": {
+      "1ebcb2ec0be2ec9fa209d5c73be19b2d408399bf": {
+        "file": "Hires Particle Demo [zeroZshadow, 2008].ch8",
+        "platforms": ["twoPageChip8"]
+      }
+    }
+  },
+  {
+    "title": "Hires Sierpinski",
+    "description": "The 64x64 version of the Sierpinski demo.",
+    "release": "2010",
+    "authors": ["Sergey Naydenov"],
+    "roms": {
+      "200b313e4d4c1970641142cc7ff578d7956b93da": {
+        "file": "Hires Sierpinski [Sergey Naydenov, 2010].ch8",
+        "platforms": [],
+        "quirkyPlatforms": {
+          "twoPageChip8": {
+            "memoryLeaveIUnchanged": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "title": "Hires Stars",
+    "description": "The 64x64 version of the Stars demo.",
+    "release": "2010",
+    "authors": ["Sergey Naydenov"],
+    "roms": {
+      "af98ee11adae28a6153cae8e4c16afa00f861907": {
+        "file": "Hires Stars [Sergey Naydenov, 2010].ch8",
+        "platforms": [],
+        "quirkyPlatforms": {
+          "twoPageChip8": {
+            "memoryLeaveIUnchanged": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "title": "Hires Test",
+    "description": "Draws 16 squares down the diagonal of the 64x64 screen, to show that the mode works. It is the test program printed with the 2 Page Display article (VIPER volume 1 issue 3, p. 12), moved to 0x2C0 after the self-patching code. kripod/chip8-roms credits it to Tom Swan (1979), who used the 2 Page Display in his book PIPS for VIPs.",
+    "release": "1978-09",
+    "authors": ["Andy Modla", "Jef Winsor"],
+    "roms": {
+      "8d56a781bf16acccb307177b80ff326f62aabbdc": {
+        "file": "Hires Test [Tom Swan, 1979].ch8",
+        "platforms": ["twoPageChip8"]
+      }
+    }
+  },
+  {
+    "title": "Hires Worm V4",
+    "description": "The 64x64 port of SuperWorm V4, Martijn Wenting's update of RB's SUPER-CHIP game Worm3.",
+    "release": "2007",
+    "authors": ["RB-Revival Studios", "Martijn Wenting"],
+    "roms": {
+      "71d06da9e605804d2099b808c02548ab2b3511b2": {
+        "file": "Hires Worm V4 [RB-Revival Studios, 2007].ch8",
+        "platforms": ["twoPageChip8"]
+      }
+    }
+  },
+  {
+    "title": "Trip8 Hires Demo",
+    "description": "The 64x64 version of the Trip8 demo: an intro, 3D vector balls and four randomised dot effects.",
+    "release": "2008",
+    "authors": ["Revival Studios"],
+    "roms": {
+      "b2c55b6aba3e2910036d5b5bc3956cf7493e0221": {
+        "file": "Trip8 Hires Demo (2008) [Revival Studios].ch8",
+        "platforms": ["twoPageChip8"]
+      }
+    }
   }
 ]
 [
@@ -8085,7 +9099,7 @@ Before committing any changes, run `npm start` and ensure `npm test` passes.
   {
     "id": "jump",
     "name": "Jump quirk",
-    "description": "The jump to `<address> + v0` opcode was wronly implemented on all the HP48 interpreters as jump to `<address> + vX`, introducing the jump quirk.",
+    "description": "The jump to `<address> + v0` opcode was wrongly implemented on all the HP48 interpreters as jump to `<address> + vX`, introducing the jump quirk.",
     "default": false,
     "ifTrue": "Opcode `BXNN` jumps to address `XNN + vX`",
     "ifFalse": "Opcode `BNNN` jumps to address `NNN + v0`"
@@ -8133,6 +9147,7 @@ Before committing any changes, run `npm start` and ensure `npm test` passes.
   "35158696bd94ea22ef34e899fff1f15f7154d4fd": 17,
   "8e5f19d8ae9f3346779613359610967a5ed95fa8": 18,
   "082c71b67e36e033c2e615ad89ba4ed5d55a56d0": 19,
+  "ba603bde1d8596c575e81096fff3cea40173d7e3": 19,
   "064492173cf4ccac3cce8fe307fc164b397013b9": 20,
   "3b2bf5dc7ffb5f3fbe168e802079f79730535ca8": 21,
   "ae71a7b081a947f1760cdc147759803aea45e751": 22,
@@ -8140,6 +9155,7 @@ Before committing any changes, run `npm start` and ensure `npm test` passes.
   "ac7c8db7865beb22c9ec9001c9c0319e02f5d5c2": 24,
   "eb72a25bd58e122e65a540807e7a1816abaa4f41": 25,
   "137cb8397456f53fcab216124458238bc18c0965": 26,
+  "5260f8931e0e9f41e555b382a14a88368e3ed886": 26,
   "050f07a54371da79f924dd0227b89d07b4f2aed0": 27,
   "9b72b6656cb714cd64de00ac78dc7bf8374adec6": 27,
   "dbb52193db4063149c3d8768ab47dd740d90955c": 28,
@@ -8167,12 +9183,14 @@ Before committing any changes, run `npm start` and ensure `npm test` passes.
   "607c4f7f4e4dce9f99d96b3182bfe7e88bb090ee": 47,
   "1293db0ccccbe7dd3fc5a09a2abc5d7b175e18e0": 48,
   "f1e036fb93b482b1ddfcb2bc1a4de43c8cf51def": 49,
+  "b7b46ad49871e54302496c95c41be842e4a4abdf": 49,
   "ff639eceaf221ae66151a03779b41fae7118d2d8": 50,
   "3d1d029d6e31206d245c0ba881c0d1f003953bad": 51,
   "466ce147503c536b23a7548d6adf027c26d28df3": 52,
   "e2005db6391f589534dd2d63a95b429338bd667c": 53,
   "5e70f91ca08e9b9e9de61670492e3db2d7f7d57a": 54,
   "4639f86beb0a203ae512b85d3b56d813b2dea7b4": 55,
+  "29a41ab4d0aa3bc0d6a9d2fa71d533fe463344b3": 55,
   "24960090b2afc9de2a4cb3ee7daf6a21456bb49b": 56,
   "448f9d30d2157ab42679b809d4fb0b43d145f74f": 57,
   "443550abf646bc7f475ef0466f8e1232ec7474f3": 58,
@@ -8513,6 +9531,7 @@ Before committing any changes, run `npm start` and ensure `npm test` passes.
   "2925c79f35e4ced1923b5ef8ba3e795951e6de21": 362,
   "dc5a12fa3ad88ea6c42dff1720be14f6772aef59": 363,
   "6f8e85158be98f30bf3cd5df60d7a7ad71c5f3e1": 364,
+  "08cff17fa88aaecb11dd439e2f9780f77831de02": 364,
   "30c8ee7181173d7f213e8148cdc9a5157caec9f7": 365,
   "2b48aa674707878bf6d22496a402985a9f7db9cb": 366,
   "59bdc7f990322d274d711b6b6982c7e8c9098e9e": 367,
@@ -8583,6 +9602,7 @@ Before committing any changes, run `npm start` and ensure `npm test` passes.
   "107366630b4e0449add7ab00f93cce65f38f9713": 429,
   "4200636c4d2a4495d10d6348049d21b887e8d1be": 430,
   "a05844df3305738e4030512f0063db2fe4f3bd11": 431,
+  "ac30bca77d47b252c0764aff94fcac5202779f18": 431,
   "318c6359405f8b1512b325c53eb119a6f9d57aef": 432,
   "c314300d1630a479678167e4e786cce2c17831cd": 433,
   "085394b959f03a0e525b404d8a68a36e56d6446a": 434,
@@ -8627,24 +9647,66 @@ Before committing any changes, run `npm start` and ensure `npm test` passes.
   "5a8e1cada60dddd388ac954852aac63f284589ff": 471,
   "0df2789f661358d8f7370e6cf93490c5bcd44b01": 472,
   "8e96555ee62ed3c4dcd082fdef5d16450dcb99af": 472,
+  "30f27e5cee5b325fd1681ee98a14de60bfbe951f": 472,
   "d3554b9789728294d881823126ba6eb8103bd42c": 473,
   "e670ac22abbfe46a3bcf98e36ac5a34074c43693": 473,
+  "b9bbc12cee3f7b9d3b1f69161f7d7a2d86953379": 473,
   "949b661091efe706a32fb0d89991005783243bb9": 474,
   "55eab50c53a102bea5d2848d29d6546fb79ae0c0": 474,
   "b2dacf6d85785d6c2315ce449912c8a8a5954e2e": 474,
   "0572f188fc25ccda14b0c306c4156fe4b1d21ae1": 475,
   "e0596d264ead3c71cf76b352f71959c82c748519": 475,
+  "55a6716dacc2f93dce3d39fb8d231083016a1cc0": 475,
   "4309cba3fb0b96761fcba01acaf233e0ca585b4d": 476,
   "402ea1ede1cc4ab1c074b89b2ed5e9845f056fc3": 476,
   "e2149cb836131a142ca7e2dc2f2283381ae5faaa": 476,
   "8c7f101c61f82cacaacc45f8c11c1a00c8cc451e": 477,
   "9909082230fd33218ac374acaeaaefbb786e3194": 477,
+  "455b9fc69cc06e2b5b72f7d1ac5f6c86ac349e77": 477,
   "b119651b5aa08557a85ca2ad5de3d1a86796b66b": 478,
   "67384436edd903e4b0051be02c600730d649dd4b": 479,
+  "477b3e09c43839ea5478b4f0e24536edab594f89": 479,
   "cf3a8c546038c63cd4cc1de8d171b9bf0d57c0ee": 480,
   "1dda7d92450c8eee2753a9350a1a0d524b1019b4": 481,
   "95f4af2d410c1acfd1b0657721a870a57c55b49b": 482,
-  "0df98270298124a3e04d8da748e43c60d8dc7f42": 483
+  "0df98270298124a3e04d8da748e43c60d8dc7f42": 483,
+  "1a7a2138161b06e083722f978f8cbaaa1ad5344d": 484,
+  "673f98c66168190aa5b1e5dda5d0d80da7826dd1": 485,
+  "3d81c0462c722c2d8a79f6e1b571e9aa21d36b1f": 486,
+  "c9117dd291d81c309994fe43e54cc34a0d9f9047": 487,
+  "be412b33d82be1d4b89247f9e88525b616ec4669": 488,
+  "8b67dadaa32bdfc86835135fc5f2bfe12214c15a": 489,
+  "f9f29b7d19dedfc33689b2972fac4f37c8a1ac3f": 490,
+  "528404afc02cacef8481827cfc66b9569a5d97e2": 491,
+  "654053fabf6d022838a038e3fd63e2004034620e": 492,
+  "e755da9ce583a235194213c8897d1a85f5d0fae9": 493,
+  "287e4e704448d963ed6187f9f4f5876d92754cc0": 494,
+  "02af3bc8632511dac957d7d4430f35c510ccf3f2": 495,
+  "6281eb5dbde6ac33dec3e74b957e38adb6c4f5ae": 496,
+  "8deef9510369ac9581ab03b44cfdec95bbdbc4c2": 497,
+  "6d6759a9ecff04d0923569e5d62bad1b2530951f": 498,
+  "f81e5d41007b896a9d906c1360de2d7577b87415": 499,
+  "edac5665df9bc6c6a4217318f51b622611402606": 500,
+  "cbdd143ffabd419999cea7be8e6d54dcbec1b931": 501,
+  "b2fc2fb35533625d55e9401eda3b243321d51e58": 502,
+  "ae8622969efbf66054111d1bf54b348f9d77da1b": 503,
+  "5d9a7db1299ea3bacdc4abe7f9ee985b08179575": 504,
+  "0c9b5a4a3cd8466a6283b9210fae298412b7148d": 505,
+  "4969623607f6a519e1eb09e4527267727991a61c": 506,
+  "a5dfee1ea75ec9c9ff7d92e009588bd359b3479a": 507,
+  "6d073d659c5bfe625498f1cb45b9a3684463d721": 508,
+  "9d2035ba3ea24d33c405829c2722fce8fe7e5842": 509,
+  "8b1cd5ed305922234ce5d0a847ba64b5ed0fb99d": 510,
+  "aae22735122c1e15df1dde4ef19e7b4968d88f6f": 511,
+  "ac3bd99bee9547f8916e86cf4ab882924fdd6bad": 512,
+  "066e7a84efde433e4d937d8aa41518666955086c": 513,
+  "70aa0e7f25f0f0fd6ec7c59e427bf1d03ee95617": 514,
+  "1ebcb2ec0be2ec9fa209d5c73be19b2d408399bf": 515,
+  "200b313e4d4c1970641142cc7ff578d7956b93da": 516,
+  "af98ee11adae28a6153cae8e4c16afa00f861907": 517,
+  "8d56a781bf16acccb307177b80ff326f62aabbdc": 518,
+  "71d06da9e605804d2099b808c02548ab2b3511b2": 519,
+  "b2c55b6aba3e2910036d5b5bc3956cf7493e0221": 520
 }
 <html>
   <head>
@@ -9223,6 +10285,7 @@ if (!chosenPlatform) {
             "enum": [
               "originalChip8",
               "hybridVIP",
+              "twoPageChip8",
               "modernChip8",
               "chip48",
               "superchip1",
@@ -9241,6 +10304,9 @@ if (!chosenPlatform) {
               "$ref": "#/definitions/quirkset"
             },
             "hybridVIP": {
+              "$ref": "#/definitions/quirkset"
+            },
+            "twoPageChip8": {
               "$ref": "#/definitions/quirkset"
             },
             "modernChip8": {
