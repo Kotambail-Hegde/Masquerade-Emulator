@@ -1,6 +1,6 @@
  masquerade
 
- Timestamp is 6b0ef730 (Tue Dec  1 16:34:56 2026)
+ Timestamp is 6b11ca8f (Thu Dec  3 20:01:19 2026)
 
  Preferred load address is 0000000140000000
 
@@ -3827,8 +3827,8 @@
  0002:00009148       ??_C@_07NGFJPNPN@Version@  000000014025f148     masquerade.obj
  0002:00009150       ??_C@_07MFBPEBHH@?3?5v?$CF?44f@ 000000014025f150     masquerade.obj
  0002:00009158       ??_C@_08EAOCPMNG@Built?5On@ 000000014025f158     masquerade.obj
- 0002:00009168       ??_C@_08BBDGOEG@16?328?329@ 000000014025f168     masquerade.obj
- 0002:00009178       ??_C@_0M@FLBKMIPP@Dec?5?51?52026@ 000000014025f178     masquerade.obj
+ 0002:00009168       ??_C@_08LOLDOIJO@19?355?346@ 000000014025f168     masquerade.obj
+ 0002:00009178       ??_C@_0M@MMIFNJNG@Dec?5?53?52026@ 000000014025f178     masquerade.obj
  0002:00009188       ??_C@_0P@NICGLKKN@?3?5?$CFs?5at?5?$CFs?5IST@ 000000014025f188     masquerade.obj
  0002:00009198       ??_C@_0L@JCDCDOIF@Build?5Type@ 000000014025f198     masquerade.obj
  0002:000091a8       ??_C@_09MMJLHOLD@?3?5Release@ 000000014025f1a8     masquerade.obj
@@ -10810,7 +10810,7 @@
  0002:0004ab0c       __real@40555555            00000001402a0b0c     imgui.obj
  0002:0004ab10       __real@4060000000000000    00000001402a0b10     chip8.obj
  0002:0004ab18       __real@4079999a            00000001402a0b18     masquerade.obj
- 0002:0004ab1c       __real@40800000            00000001402a0b1c     masquerade.obj
+ 0002:0004ab1c       __real@40800000            00000001402a0b1c     imgui.obj
  0002:0004ab20       __real@408f400000000000    00000001402a0b20     masquerade.obj
  0002:0004ab28       __real@409f400000000000    00000001402a0b28     masquerade.obj
  0002:0004ab30       __real@40a00000            00000001402a0b30     masquerade.obj
