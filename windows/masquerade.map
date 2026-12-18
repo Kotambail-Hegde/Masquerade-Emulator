@@ -1,6 +1,6 @@
  masquerade
 
- Timestamp is 6b0ef730 (Tue Dec  1 16:34:56 2026)
+ Timestamp is 6b25b440 (Fri Dec 18 22:31:28 2026)
 
  Preferred load address is 0000000140000000
 
@@ -3827,8 +3827,8 @@
  0002:00009148       ??_C@_07NGFJPNPN@Version@  000000014025f148     masquerade.obj
  0002:00009150       ??_C@_07MFBPEBHH@?3?5v?$CF?44f@ 000000014025f150     masquerade.obj
  0002:00009158       ??_C@_08EAOCPMNG@Built?5On@ 000000014025f158     masquerade.obj
- 0002:00009168       ??_C@_08BBDGOEG@16?328?329@ 000000014025f168     masquerade.obj
- 0002:00009178       ??_C@_0M@FLBKMIPP@Dec?5?51?52026@ 000000014025f178     masquerade.obj
+ 0002:00009168       ??_C@_08KGELLJFG@22?328?308@ 000000014025f168     masquerade.obj
+ 0002:00009178       ??_C@_0M@HOJDLMJJ@Dec?518?52026@ 000000014025f178     masquerade.obj
  0002:00009188       ??_C@_0P@NICGLKKN@?3?5?$CFs?5at?5?$CFs?5IST@ 000000014025f188     masquerade.obj
  0002:00009198       ??_C@_0L@JCDCDOIF@Build?5Type@ 000000014025f198     masquerade.obj
  0002:000091a8       ??_C@_09MMJLHOLD@?3?5Release@ 000000014025f1a8     masquerade.obj
@@ -12850,14 +12850,14 @@
  0001:00236fb0       load_GL_OES_fixed_point    0000000140237fb0 f   glad.obj
  0001:002373a0       find_extensionsGL          00000001402383a0 f   glad.obj
  0001:0023d630       find_coreGL                000000014023e630 f   glad.obj
- 0001:00242a70       ?AddFiltersToDialog@?A0x5b229e6a@@YA?AW4nfdresult_t@@PEAUIFileDialog@@PEBUnfdnfilteritem_t@@I@Z 0000000140243a70 f   nfd:nfd_win.obj
- 0001:00242c50       ?AddOptions@?A0x5b229e6a@@YA?AW4nfdresult_t@@PEAUIFileDialog@@K@Z 0000000140243c50 f   nfd:nfd_win.obj
- 0001:00242cd0       ?CopyCharToWChar@?A0x5b229e6a@@YA?AW4nfdresult_t@@PEBDAEAPEA_W@Z 0000000140243cd0 f   nfd:nfd_win.obj
- 0001:00242d70       ?CopyFilterItem@?A0x5b229e6a@@YA?AW4nfdresult_t@@PEBUnfdu8filteritem_t@@IAEAUFilterItem_Guard@1@@Z 0000000140243d70 f   nfd:nfd_win.obj
- 0001:00242e50       ?CopyWCharToNFDChar@?A0x5b229e6a@@YA?AW4nfdresult_t@@PEB_WAEAPEAD@Z 0000000140243e50 f   nfd:nfd_win.obj
- 0001:00242f10       ?SetCancelLabel@?A0x5b229e6a@@YA?AW4nfdresult_t@@PEAUIFileDialog@@PEB_W@Z 0000000140243f10 f   nfd:nfd_win.obj
- 0001:00242f90       ?SetDefaultExtension@?A0x5b229e6a@@YA?AW4nfdresult_t@@PEAUIFileDialog@@PEBUnfdnfilteritem_t@@I@Z 0000000140243f90 f   nfd:nfd_win.obj
- 0001:00243110       ?SetDefaultPath@?A0x5b229e6a@@YA?AW4nfdresult_t@@PEAUIFileDialog@@PEB_W@Z 0000000140244110 f   nfd:nfd_win.obj
+ 0001:00242a70       ?AddFiltersToDialog@?A0x3c2987a5@@YA?AW4nfdresult_t@@PEAUIFileDialog@@PEBUnfdnfilteritem_t@@I@Z 0000000140243a70 f   nfd:nfd_win.obj
+ 0001:00242c50       ?AddOptions@?A0x3c2987a5@@YA?AW4nfdresult_t@@PEAUIFileDialog@@K@Z 0000000140243c50 f   nfd:nfd_win.obj
+ 0001:00242cd0       ?CopyCharToWChar@?A0x3c2987a5@@YA?AW4nfdresult_t@@PEBDAEAPEA_W@Z 0000000140243cd0 f   nfd:nfd_win.obj
+ 0001:00242d70       ?CopyFilterItem@?A0x3c2987a5@@YA?AW4nfdresult_t@@PEBUnfdu8filteritem_t@@IAEAUFilterItem_Guard@1@@Z 0000000140243d70 f   nfd:nfd_win.obj
+ 0001:00242e50       ?CopyWCharToNFDChar@?A0x3c2987a5@@YA?AW4nfdresult_t@@PEB_WAEAPEAD@Z 0000000140243e50 f   nfd:nfd_win.obj
+ 0001:00242f10       ?SetCancelLabel@?A0x3c2987a5@@YA?AW4nfdresult_t@@PEAUIFileDialog@@PEB_W@Z 0000000140243f10 f   nfd:nfd_win.obj
+ 0001:00242f90       ?SetDefaultExtension@?A0x3c2987a5@@YA?AW4nfdresult_t@@PEAUIFileDialog@@PEBUnfdnfilteritem_t@@I@Z 0000000140243f90 f   nfd:nfd_win.obj
+ 0001:00243110       ?SetDefaultPath@?A0x3c2987a5@@YA?AW4nfdresult_t@@PEAUIFileDialog@@PEB_W@Z 0000000140244110 f   nfd:nfd_win.obj
  0001:00243b90       ??$_Find_end_cmpeq@U_Find_seq_traits_avx_1@_Find_seq@?A0x958f0304@@E@_Find_seq@?A0x958f0304@@YAPEBXQEBX00_K@Z 0000000140244b90 f   msvcprt:vector_algorithms.obj
  0001:00243f90       ??$_Find_end_impl@U_Find_traits_1@_Finding@?A0x958f0304@@U_Find_seq_traits_avx_1@_Find_seq@3@XE@_Find_seq@?A0x958f0304@@YAPEBXQEBX00_K@Z 0000000140244f90 f   msvcprt:vector_algorithms.obj
  0001:00244340       ??$_Find_impl@U_Find_traits_1@_Finding@?A0x958f0304@@$0A@E@_Finding@?A0x958f0304@@YAPEBXPEBXQEBXE@Z 0000000140245340 f   msvcprt:vector_algorithms.obj
@@ -19364,8 +19364,8 @@
  0002:0004e870       $unwind$??1?$list@U?$pair@$$CBIUNES20DBEntry_t@NES_t@@@std@@V?$allocator@U?$pair@$$CBIUNES20DBEntry_t@NES_t@@@std@@@2@@std@@QEAA@XZ 00000001402a4870     nes.obj
  0002:0004e870       $unwind$??1?$list@U?$pair@$$CBV?$basic_string_view@DU?$char_traits@D@std@@@std@@UunifNes20Map_t@NES_t@@@std@@V?$allocator@U?$pair@$$CBV?$basic_string_view@DU?$char_traits@D@std@@@std@@UunifNes20Map_t@NES_t@@@std@@@2@@std@@QEAA@XZ 00000001402a4870     nes.obj
  0002:0004e870       $unwind$?processInterrupts@pacMan_t@@QEAA_NXZ 00000001402a4870     pacMan.obj
- 0002:0004e870       $unwind$?SetCancelLabel@?A0x5b229e6a@@YA?AW4nfdresult_t@@PEAUIFileDialog@@PEB_W@Z 00000001402a4870     nfd:nfd_win.obj
- 0002:0004e870       $unwind$?SetDefaultPath@?A0x5b229e6a@@YA?AW4nfdresult_t@@PEAUIFileDialog@@PEB_W@Z 00000001402a4870     nfd:nfd_win.obj
+ 0002:0004e870       $unwind$?SetCancelLabel@?A0x3c2987a5@@YA?AW4nfdresult_t@@PEAUIFileDialog@@PEB_W@Z 00000001402a4870     nfd:nfd_win.obj
+ 0002:0004e870       $unwind$?SetDefaultPath@?A0x3c2987a5@@YA?AW4nfdresult_t@@PEAUIFileDialog@@PEB_W@Z 00000001402a4870     nfd:nfd_win.obj
  0002:0004e878       $chain$0$??$_Traits_rfind@U?$char_traits@D@std@@@std@@YA_KQEBD_K101@Z 00000001402a4878     masquerade.obj
  0002:0004e88c       $chain$1$??$_Traits_rfind@U?$char_traits@D@std@@@std@@YA_KQEBD_K101@Z 00000001402a488c     masquerade.obj
  0002:0004e89c       $unwind$??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@$$QEAV10@QEBD@Z 00000001402a489c     masquerade.obj
@@ -19387,7 +19387,7 @@
  0002:0004e8d0       $unwind$?stbi__psd_decode_rle@@YAHPEAUstbi__context@@PEAEH@Z 00000001402a48d0     masquerade.obj
  0002:0004e8d0       $unwind$?String@?$GenericDocument@U?$UTF8@D@rapidjson@@V?$MemoryPoolAllocator@VCrtAllocator@rapidjson@@@2@VCrtAllocator@2@@rapidjson@@QEAA_NPEBDI_N@Z 00000001402a48d0     nes_mods.obj
  0002:0004e8d0       $unwind$??R<lambda_3>@?CF@???$_Find_end_impl@U_Find_traits_1@_Finding@?A0x958f0304@@U_Find_seq_traits_avx_1@_Find_seq@3@XE@_Find_seq@?A0x958f0304@@YAPEBXQEBX00_K@Z@QEBA@K@Z 00000001402a48d0     msvcprt:vector_algorithms.obj
- 0002:0004e8d0       $unwind$?SetDefaultExtension@?A0x5b229e6a@@YA?AW4nfdresult_t@@PEAUIFileDialog@@PEBUnfdnfilteritem_t@@I@Z 00000001402a48d0     nfd:nfd_win.obj
+ 0002:0004e8d0       $unwind$?SetDefaultExtension@?A0x3c2987a5@@YA?AW4nfdresult_t@@PEAUIFileDialog@@PEBUnfdnfilteritem_t@@I@Z 00000001402a48d0     nfd:nfd_win.obj
  0002:0004e8e4       $unwind$??$_Assign@D@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AEAAAEAV01@QEBD_K@Z 00000001402a48e4     masquerade.obj
  0002:0004e8f8       $chain$0$??$_Assign@D@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AEAAAEAV01@QEBD_K@Z 00000001402a48f8     masquerade.obj
  0002:0004e90c       $chain$1$??$_Assign@D@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AEAAAEAV01@QEBD_K@Z 00000001402a490c     masquerade.obj
@@ -20255,7 +20255,7 @@
  0002:0004f6f0       $unwind$??4?$shared_ptr@Tabsolute_NES_instance_t@NES_t@@@std@@QEAAAEAV01@$$QEAV01@@Z 00000001402a56f0     nes.obj
  0002:0004f6f0       $unwind$??1?$GenericDocument@U?$UTF8@D@rapidjson@@V?$MemoryPoolAllocator@VCrtAllocator@rapidjson@@@2@VCrtAllocator@2@@rapidjson@@QEAA@XZ 00000001402a56f0     nes_mods.obj
  0002:0004f6f0       $unwind$?destroyEmulator@spaceInvaders_t@@UEAAXXZ 00000001402a56f0     spaceInvaders.obj
- 0002:0004f6f0       $unwind$?AddOptions@?A0x5b229e6a@@YA?AW4nfdresult_t@@PEAUIFileDialog@@K@Z 00000001402a56f0     nfd:nfd_win.obj
+ 0002:0004f6f0       $unwind$?AddOptions@?A0x3c2987a5@@YA?AW4nfdresult_t@@PEAUIFileDialog@@K@Z 00000001402a56f0     nfd:nfd_win.obj
  0002:0004f6fc       $chain$0$?stbi__build_huffman@@YAHPEAUstbi__huffman@@PEAH@Z 00000001402a56fc     masquerade.obj
  0002:0004f710       $chain$1$?stbi__build_huffman@@YAHPEAUstbi__huffman@@PEAH@Z 00000001402a5710     masquerade.obj
  0002:0004f720       $unwind$?stbi__build_fast_ac@@YAXPEAFPEAUstbi__huffman@@@Z 00000001402a5720     masquerade.obj
@@ -20416,7 +20416,7 @@
  0002:0004fe44       $unwind$?writeRawMemoryFromCPU@pacMan_t@@AEAAXGE@Z 00000001402a5e44     pacMan.obj
  0002:0004fe44       $unwind$?captureIO@spaceInvaders_t@@QEAAXXZ 00000001402a5e44     spaceInvaders.obj
  0002:0004fe44       $unwind$?runEmulationAtFixedRate@spaceInvaders_t@@UEAA_NI@Z 00000001402a5e44     spaceInvaders.obj
- 0002:0004fe44       $unwind$?CopyFilterItem@?A0x5b229e6a@@YA?AW4nfdresult_t@@PEBUnfdu8filteritem_t@@IAEAUFilterItem_Guard@1@@Z 00000001402a5e44     nfd:nfd_win.obj
+ 0002:0004fe44       $unwind$?CopyFilterItem@?A0x3c2987a5@@YA?AW4nfdresult_t@@PEBUnfdu8filteritem_t@@IAEAUFilterItem_Guard@1@@Z 00000001402a5e44     nfd:nfd_win.obj
  0002:0004fe54       $unwind$??$fill@PEAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBDE@std@@@std@@@std@@@std@@V12@@std@@YAXQEAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBDE@std@@@std@@@std@@@0@0AEBV10@@Z 00000001402a5e54     cheats.obj
  0002:0004fe54       $unwind$??$fill@PEAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBIUCheatPatch_t@CheatEngine_t@@@std@@@std@@@std@@@std@@V12@@std@@YAXQEAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBIUCheatPatch_t@CheatEngine_t@@@std@@@std@@@std@@@0@0AEBV10@@Z 00000001402a5e54     cheats.obj
  0002:0004fe54       $unwind$??$fill@PEAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@@std@@@std@@@std@@V12@@std@@YAXQEAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@@std@@@std@@@0@0AEBV10@@Z 00000001402a5e54     cheats.obj
@@ -23010,7 +23010,7 @@
  0002:0005ae7c       $cppxdata$?setupTheCoreOfEmulation@GBA_t@@UEAAXPEAX0000@Z 00000001402b0e7c     gba.obj
  0002:0005ae85       $ip2state$?setupTheCoreOfEmulation@GBA_t@@UEAAXPEAX0000@Z 00000001402b0e85     gba.obj
  0002:0005ae98       $unwind$?unimplementedInstruction@GBA_t@@AEAAXXZ 00000001402b0e98     gba.obj
- 0002:0005ae98       $unwind$?CopyCharToWChar@?A0x5b229e6a@@YA?AW4nfdresult_t@@PEBDAEAPEA_W@Z 00000001402b0e98     nfd:nfd_win.obj
+ 0002:0005ae98       $unwind$?CopyCharToWChar@?A0x3c2987a5@@YA?AW4nfdresult_t@@PEBDAEAPEA_W@Z 00000001402b0e98     nfd:nfd_win.obj
  0002:0005aea8       $unwind$?processDMA@GBA_t@@AEAAXXZ 00000001402b0ea8     gba.obj
  0002:0005aeb4       $chain$6$?processDMA@GBA_t@@AEAAXXZ 00000001402b0eb4     gba.obj
  0002:0005aee0       $chain$7$?processDMA@GBA_t@@AEAAXXZ 00000001402b0ee0     gba.obj
@@ -24868,15 +24868,15 @@
  0002:0006452c       $chain$6$NFD_OpenDialogMultipleU8_With_Impl 00000001402ba52c     nfd:nfd_win.obj
  0002:0006453c       $chain$7$NFD_OpenDialogMultipleU8_With_Impl 00000001402ba53c     nfd:nfd_win.obj
  0002:0006454c       $chain$0$NFD_PathSet_GetPathU8 00000001402ba54c     nfd:nfd_win.obj
- 0002:00064560       $unwind$?AddFiltersToDialog@?A0x5b229e6a@@YA?AW4nfdresult_t@@PEAUIFileDialog@@PEBUnfdnfilteritem_t@@I@Z 00000001402ba560     nfd:nfd_win.obj
- 0002:00064570       $chain$2$?AddFiltersToDialog@?A0x5b229e6a@@YA?AW4nfdresult_t@@PEAUIFileDialog@@PEBUnfdnfilteritem_t@@I@Z 00000001402ba570     nfd:nfd_win.obj
- 0002:0006458c       $chain$3$?AddFiltersToDialog@?A0x5b229e6a@@YA?AW4nfdresult_t@@PEAUIFileDialog@@PEBUnfdnfilteritem_t@@I@Z 00000001402ba58c     nfd:nfd_win.obj
- 0002:000645a4       $chain$5$?AddFiltersToDialog@?A0x5b229e6a@@YA?AW4nfdresult_t@@PEAUIFileDialog@@PEBUnfdnfilteritem_t@@I@Z 00000001402ba5a4     nfd:nfd_win.obj
- 0002:000645c0       $chain$0$?SetDefaultPath@?A0x5b229e6a@@YA?AW4nfdresult_t@@PEAUIFileDialog@@PEB_W@Z 00000001402ba5c0     nfd:nfd_win.obj
- 0002:000645d4       $chain$1$?SetDefaultPath@?A0x5b229e6a@@YA?AW4nfdresult_t@@PEAUIFileDialog@@PEB_W@Z 00000001402ba5d4     nfd:nfd_win.obj
- 0002:000645e4       $chain$0$?SetCancelLabel@?A0x5b229e6a@@YA?AW4nfdresult_t@@PEAUIFileDialog@@PEB_W@Z 00000001402ba5e4     nfd:nfd_win.obj
- 0002:000645f8       $chain$1$?SetCancelLabel@?A0x5b229e6a@@YA?AW4nfdresult_t@@PEAUIFileDialog@@PEB_W@Z 00000001402ba5f8     nfd:nfd_win.obj
- 0002:00064608       $unwind$?CopyWCharToNFDChar@?A0x5b229e6a@@YA?AW4nfdresult_t@@PEB_WAEAPEAD@Z 00000001402ba608     nfd:nfd_win.obj
+ 0002:00064560       $unwind$?AddFiltersToDialog@?A0x3c2987a5@@YA?AW4nfdresult_t@@PEAUIFileDialog@@PEBUnfdnfilteritem_t@@I@Z 00000001402ba560     nfd:nfd_win.obj
+ 0002:00064570       $chain$2$?AddFiltersToDialog@?A0x3c2987a5@@YA?AW4nfdresult_t@@PEAUIFileDialog@@PEBUnfdnfilteritem_t@@I@Z 00000001402ba570     nfd:nfd_win.obj
+ 0002:0006458c       $chain$3$?AddFiltersToDialog@?A0x3c2987a5@@YA?AW4nfdresult_t@@PEAUIFileDialog@@PEBUnfdnfilteritem_t@@I@Z 00000001402ba58c     nfd:nfd_win.obj
+ 0002:000645a4       $chain$5$?AddFiltersToDialog@?A0x3c2987a5@@YA?AW4nfdresult_t@@PEAUIFileDialog@@PEBUnfdnfilteritem_t@@I@Z 00000001402ba5a4     nfd:nfd_win.obj
+ 0002:000645c0       $chain$0$?SetDefaultPath@?A0x3c2987a5@@YA?AW4nfdresult_t@@PEAUIFileDialog@@PEB_W@Z 00000001402ba5c0     nfd:nfd_win.obj
+ 0002:000645d4       $chain$1$?SetDefaultPath@?A0x3c2987a5@@YA?AW4nfdresult_t@@PEAUIFileDialog@@PEB_W@Z 00000001402ba5d4     nfd:nfd_win.obj
+ 0002:000645e4       $chain$0$?SetCancelLabel@?A0x3c2987a5@@YA?AW4nfdresult_t@@PEAUIFileDialog@@PEB_W@Z 00000001402ba5e4     nfd:nfd_win.obj
+ 0002:000645f8       $chain$1$?SetCancelLabel@?A0x3c2987a5@@YA?AW4nfdresult_t@@PEAUIFileDialog@@PEB_W@Z 00000001402ba5f8     nfd:nfd_win.obj
+ 0002:00064608       $unwind$?CopyWCharToNFDChar@?A0x3c2987a5@@YA?AW4nfdresult_t@@PEB_WAEAPEAD@Z 00000001402ba608     nfd:nfd_win.obj
  0002:00064618       $unwind$__std_find_last_of_trivial_pos_1 00000001402ba618     msvcprt:vector_algorithms.obj
  0002:0006462c       $unwind$??$_Search_impl@U_Find_traits_1@_Finding@?A0x958f0304@@XXE@_Find_seq@?A0x958f0304@@YAPEBXPEBXQEBX1_K@Z 00000001402ba62c     msvcprt:vector_algorithms.obj
  0002:00064640       $chain$2$??$_Search_impl@U_Find_traits_1@_Finding@?A0x958f0304@@XXE@_Find_seq@?A0x958f0304@@YAPEBXPEBXQEBX1_K@Z 00000001402ba640     msvcprt:vector_algorithms.obj
@@ -24958,8 +24958,8 @@
  0003:00000980       ?firstmap@?1??stbiw__encode_png_line@@YAXPEAEHHHHHHPEAC@Z@4PAHA 00000001402bf980     gbc_mods.obj
  0003:00000994       ?zoom@?1??renderSGBTimingDiagramWindow@GBc_t@@QEAAXPEA_N@Z@4MA 00000001402bf994     gbc_mods.obj
  0003:00000998       ?mapping@?1??stbiw__encode_png_line@@YAXPEAEHHHHHHPEAC@Z@4PAHA 00000001402bf998     gbc_mods.obj
- 0003:00001da0       ?g_errorstr@?A0x5b229e6a@@3PEBDEB 00000001402c0da0     nfd:nfd_win.obj
- 0003:00001da8       ?needs_uninitialize@?A0x5b229e6a@@3_NA 00000001402c0da8     nfd:nfd_win.obj
+ 0003:00001da0       ?g_errorstr@?A0x3c2987a5@@3PEBDEB 00000001402c0da0     nfd:nfd_win.obj
+ 0003:00001da8       ?needs_uninitialize@?A0x3c2987a5@@3_NA 00000001402c0da8     nfd:nfd_win.obj
  0003:00001db0       ?_Fac_head@std@@3PEAU_Fac_node@1@EA 00000001402c0db0     msvcprt:locale0_implib.obj
  0003:00001db8       ?_Fac_tidy_reg@std@@3U_Fac_tidy_reg_t@1@B 00000001402c0db8     msvcprt:locale0_implib.obj
  0003:00001dc0       ?g_tss_cv@@3U_RTL_CONDITION_VARIABLE@@A 00000001402c0dc0     MSVCRT:thread_safe_statics.obj
