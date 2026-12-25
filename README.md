@@ -41,7 +41,7 @@ Current Version: **0.7x**
 - **Space Invaders**
 - **XO-CHIP**
 - **S-CHIP**
-- **CHIP-8**
+- **CHIP-8 Family (CHIP-8, CHIP-8 TPD, CHIP-8 FPD, CHIP-8E, CHIP-8x, CHIP-8x TPD, CHIP-8x FPD, CHIP-10, CHIP-48, Modern CHIP-8, SUPER-CHIP 1.0 Beta, SUPER-CHIP 1.0, SUPER-CHIP 1.1/Legacy, SCHIP-Modern and XO-CHIP)**
 - **Game of Life**
 
 ---
@@ -534,8 +534,8 @@ Legacy variant based on One Lone Coder's Pixel Game Engine v2.x
 #### CHIP-8
 
 - [CHIP-8 Test Report](https://kotambail-hegde.github.io/Masquerade-Emulator/tests/chip8/c8_report.html)
-- [SCHIP-8 Legacy Test Report](https://kotambail-hegde.github.io/Masquerade-Emulator/tests/chip8/sc8l_report.html)
-- [SCHIP-8 Modern Test Report](https://kotambail-hegde.github.io/Masquerade-Emulator/tests/chip8/sc8m_report.html)
+- [S-CHIP Legacy Test Report](https://kotambail-hegde.github.io/Masquerade-Emulator/tests/chip8/sc8l_report.html)
+- [S-CHIP Modern Test Report](https://kotambail-hegde.github.io/Masquerade-Emulator/tests/chip8/sc8m_report.html)
 - [XO-CHIP Test Report](https://kotambail-hegde.github.io/Masquerade-Emulator/tests/chip8/xoc8_report.html)
 
 ### External Test Suites
