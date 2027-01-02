@@ -1,6 +1,6 @@
  masquerade
 
- Timestamp is 6b344a7f (Wed Dec 30 00:04:15 2026)
+ Timestamp is 6b384247 (Sat Jan  2 00:18:15 2027)
 
  Preferred load address is 0000000140000000
 
@@ -3855,8 +3855,8 @@
  0002:00009288       ??_C@_07NGFJPNPN@Version@  000000014025f288     masquerade.obj
  0002:00009290       ??_C@_07MFBPEBHH@?3?5v?$CF?44f@ 000000014025f290     masquerade.obj
  0002:00009298       ??_C@_08EAOCPMNG@Built?5On@ 000000014025f298     masquerade.obj
- 0002:000092a8       ??_C@_08GEKEHJHH@00?300?331@ 000000014025f2a8     masquerade.obj
- 0002:000092b8       ??_C@_0M@PFJPFID@Dec?530?52026@ 000000014025f2b8     masquerade.obj
+ 0002:000092a8       ??_C@_08MOGFHGKK@00?312?300@ 000000014025f2a8     masquerade.obj
+ 0002:000092b8       ??_C@_0M@NPPPMIAP@Jan?5?52?52027@ 000000014025f2b8     masquerade.obj
  0002:000092c8       ??_C@_0P@NICGLKKN@?3?5?$CFs?5at?5?$CFs?5IST@ 000000014025f2c8     masquerade.obj
  0002:000092d8       ??_C@_0L@JCDCDOIF@Build?5Type@ 000000014025f2d8     masquerade.obj
  0002:000092e8       ??_C@_09MMJLHOLD@?3?5Release@ 000000014025f2e8     masquerade.obj
